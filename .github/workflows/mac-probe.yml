@@ -1,0 +1,17 @@
+name: mac probe
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  mac:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Probe macOS runner
+        run: |
+          sw_vers
+          uname -m
+          sysctl -n hw.ncpu
+          sysctl -n hw.memsize
+          xcodebuild -version
+          echo MAC_PROBE_OK
