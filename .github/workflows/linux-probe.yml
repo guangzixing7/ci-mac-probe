@@ -1,0 +1,16 @@
+name: linux probe
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Probe Linux runner
+        run: |
+          uname -a
+          nproc
+          free -m | head -2
+          python3 -V
+          echo LINUX_PROBE_OK
