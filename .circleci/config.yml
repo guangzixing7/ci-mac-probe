@@ -1,0 +1,22 @@
+version: 2.1
+
+jobs:
+  mac-probe:
+    macos:
+      xcode: 16.0.0
+    resource_class: m4pro.medium
+    steps:
+      - checkout
+      - run:
+          name: Probe macOS
+          command: |
+            sw_vers
+            uname -m
+            sysctl -n hw.ncpu
+            xcodebuild -version
+            echo MAC_PROBE_OK
+
+workflows:
+  probe:
+    jobs:
+      - mac-probe
