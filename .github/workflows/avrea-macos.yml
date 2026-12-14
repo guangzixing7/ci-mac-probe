@@ -1,0 +1,21 @@
+name: avrea-macos-probe
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/avrea-macos.yml
+
+jobs:
+  probe:
+    runs-on: avrea-macos-26-8-vcpu
+    steps:
+      - name: Machine facts
+        run: |
+          set -eux
+          sw_vers
+          uname -a
+          sysctl -n hw.ncpu hw.memsize machdep.cpu.brand_string || true
+          xcodebuild -version
+          df -h /
+          python3 -c "print('sum', sum(range(1000)))"
