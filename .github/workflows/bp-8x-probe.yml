@@ -1,0 +1,23 @@
+name: bp-8x-probe
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+jobs:
+  specs:
+    runs-on: bp-ubuntu-latest-x64-8x
+    steps:
+      - name: Machine specs
+        run: |
+          echo "=== uname ==="
+          uname -a
+          echo "=== nproc ==="
+          nproc
+          echo "=== memory ==="
+          free -m
+          echo "=== disk ==="
+          df -h /
+          echo "=== cpu ==="
+          lscpu | head -25
+          echo "=== egress ==="
+          curl -s --max-time 15 https://ipinfo.io/json || true
